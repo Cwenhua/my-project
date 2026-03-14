@@ -1,0 +1,33 @@
+@echo off
+chcp 65001 > nul
+echo ======================================
+echo 🚀 开始推送代码到 GitHub...
+echo ======================================
+
+:: ########## 必须替换成你自己的信息 ##########
+set "github_username=caiwenhua
+set "repo_name=my-project
+set "commit_msg=首次提交：添加README文件"
+:: ###########################################
+
+:: 切换到桌面的 my-project 文件夹（核心！解决找不到文件夹的问题）
+cd /d "%USERPROFILE%\Desktop\my-project"
+
+:: 检查是否初始化了Git仓库，没初始化就自动初始化
+git init 2>nul
+
+:: 自动添加所有文件 → 提交
+git add .
+git commit -m "%commit_msg%" || echo 暂无新文件需要提交
+
+:: 关联远程仓库（已关联则跳过）
+git remote add origin https://github.com/%github_username%/%repo_name%.git 2>nul
+
+:: 推送代码到GitHub
+echo 🔗 正在推送代码到 GitHub...
+git push -u origin master
+
+echo ======================================
+echo ✅ 操作完成！
+echo 👉 按任意键关闭窗口...
+pause > nul
